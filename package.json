@@ -1,0 +1,23 @@
+{
+  "name": "api-integration",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dms": "node dms.js",
+  "maximo": "node maximo.js",
+  "integration": "node index.js",
+  "dev": "concurrently -k -n \"DMS,MAXIMO,INTEGRATION\" -c \"blue,magenta,green\" \"npm run dms\" \"npm run maximo\" \"wait-on tcp:3001 tcp:3002 && npm run integration\""
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "axios": "^1.11.0",
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "wait-on": "^8.0.4"
+  }
+}
